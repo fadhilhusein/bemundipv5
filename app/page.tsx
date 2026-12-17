@@ -191,13 +191,29 @@ export default async function Home() {
                             href={`/bidang/${bidang.id}`}
                             className="grid gap-5 rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:grid-cols-[1fr_auto] sm:items-center"
                           >
-                            <div className="min-w-0">
-                              <h3 className="landing-copy font-landing-directory text-ink transition group-hover:text-accent-deep">
-                                {bidang.nama_bidang}
-                              </h3>
-                              <p className="landing-copy landing-body mt-2 line-clamp-2">
-                                {bidang.deskripsi || `Kenali peran dan program ${bidang.nama_bidang}.`}
-                              </p>
+                            <div className="flex min-w-0 items-start gap-4">
+                              <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[16px] bg-white sm:h-16 sm:w-16">
+                                {bidang.gambar ? (
+                                  <Image
+                                    src={bidang.gambar}
+                                    alt=""
+                                    width={64}
+                                    height={64}
+                                    sizes="64px"
+                                    className="h-full w-full object-contain p-1.5"
+                                  />
+                                ) : (
+                                  <Landmark className="text-muted" size={24} strokeWidth={1.5} aria-hidden="true" />
+                                )}
+                              </span>
+                              <div className="min-w-0">
+                                <h3 className="landing-copy font-landing-directory text-ink transition group-hover:text-accent-deep">
+                                  {bidang.nama_bidang}
+                                </h3>
+                                <p className="landing-copy landing-body mt-2 line-clamp-2">
+                                  {bidang.deskripsi || `Kenali peran dan program ${bidang.nama_bidang}.`}
+                                </p>
+                              </div>
                             </div>
                             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-accent px-4 py-2.5 min-h-11 font-landing-ui text-[15px] font-semibold text-charcoal transition group-hover:-translate-y-0.5 group-hover:bg-accent-deep group-hover:text-white">
                               Lihat
