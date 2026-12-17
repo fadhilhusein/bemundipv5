@@ -7,6 +7,7 @@ import { LandingSectionOrnament } from "@/components/LandingSectionOrnament";
 import { LandingNewsCarousel } from "@/components/LandingNewsCarousel";
 import { LandingMotion, LandingReveal as Reveal } from "@/components/LandingMotion";
 import { getBidangList, getProgramUnggulanCount } from "@/lib/bidang-public";
+import { getKabinetProfil } from "@/lib/kabinet-public";
 import { getPublikasiPaginated } from "@/lib/publikasi-public";
 
 const serviceItems = [
@@ -34,20 +35,23 @@ const serviceItems = [
 ];
 
 export default async function Home() {
-  const [bidangResult, publicationResult, programResult] = await Promise.allSettled([
+  const [bidangResult, publicationResult, programResult, kabinetResult] = await Promise.allSettled([
     getBidangList(),
     getPublikasiPaginated(1, 6),
-    getProgramUnggulanCount()
+    getProgramUnggulanCount(),
+    getKabinetProfil()
   ]);
 
   const bidangList = bidangResult.status === "fulfilled" ? bidangResult.value : [];
   const publicationList = publicationResult.status === "fulfilled" ? publicationResult.value : [];
   const programCount = programResult.status === "fulfilled" ? programResult.value : null;
+  const kabinetProfil = kabinetResult.status === "fulfilled" ? kabinetResult.value : null;
 
   for (const [label, result] of [
     ["direktori bidang", bidangResult],
     ["publikasi", publicationResult],
-    ["jumlah program unggulan", programResult]
+    ["jumlah program unggulan", programResult],
+    ["visi dan misi kabinet", kabinetResult]
   ] as const) {
     if (result.status === "rejected") {
       console.warn(`[Landing] Gagal memuat ${label}. Periksa koneksi dan konfigurasi database.`);
@@ -142,24 +146,51 @@ export default async function Home() {
               </p>
             </Reveal>
 
-            <div className="mt-10 grid max-w-[960px] grid-flow-dense gap-6 md:grid-cols-2 lg:mt-12">
-              {[
-                { title: "Visi", message: "Media visi belum tersedia" },
-                { title: "Misi", message: "Media misi belum tersedia" }
-              ].map((item, index) => (
-                <Reveal key={item.title} className="min-w-0" delay={Math.min(index * 75, 150)}>
-                  <article className="rounded-[24px] bg-surface p-5 sm:p-6">
-                    <h3 className="landing-title text-charcoal">
-                      {item.title}
-                    </h3>
-                    <div className="mt-4 grid aspect-[4/3] w-full place-items-center rounded-[16px] bg-white px-5">
-                      <p className="landing-copy text-center font-landing-copy text-base leading-relaxed text-ink">
-                        {item.message}
+            <div className="mt-10 grid max-w-[960px] gap-6 lg:mt-12">
+              <Reveal className="min-w-0">
+                <article className="rounded-[24px] bg-surface p-5 sm:p-6">
+                  <h3 className="landing-title text-charcoal">Visi</h3>
+                  <div className="mt-4 rounded-[16px] bg-white p-5 sm:p-8">
+                    {kabinetProfil?.visi ? (
+                      <blockquote className="landing-copy font-landing-copy text-[clamp(1.125rem,2.2vw,1.5rem)] font-medium leading-relaxed text-charcoal">
+                        &ldquo;{kabinetProfil.visi}&rdquo;
+                      </blockquote>
+                    ) : (
+                      <p className="landing-copy font-landing-copy text-base leading-relaxed text-ink">
+                        {kabinetResult.status === "rejected"
+                          ? "Visi kabinet belum dapat dimuat. Silakan muat ulang halaman untuk mencoba kembali."
+                          : "Visi kabinet sedang disiapkan."}
                       </p>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+
+              <Reveal className="min-w-0" delay={75}>
+                <article className="rounded-[24px] bg-surface p-5 sm:p-6">
+                  <h3 className="landing-title text-charcoal">Misi</h3>
+                  <div className="mt-4 rounded-[16px] bg-white p-5 sm:p-8">
+                    {kabinetProfil && kabinetProfil.misi.length > 0 ? (
+                      <ol className="grid gap-5 md:grid-cols-2 md:gap-x-8">
+                        {kabinetProfil.misi.map((item, index) => (
+                          <li key={index} className="flex min-w-0 gap-3">
+                            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent font-landing-ui text-sm font-semibold text-charcoal">
+                              {index + 1}
+                            </span>
+                            <p className="landing-copy landing-body">{item}</p>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <p className="landing-copy font-landing-copy text-base leading-relaxed text-ink">
+                        {kabinetResult.status === "rejected"
+                          ? "Misi kabinet belum dapat dimuat. Silakan muat ulang halaman untuk mencoba kembali."
+                          : "Misi kabinet sedang disiapkan."}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
             </div>
           </div>
         </section>

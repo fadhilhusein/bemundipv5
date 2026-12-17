@@ -26,6 +26,10 @@ function revalidatePublicCache(slug: string) {
   } else if (slug === "program-unggulan") {
     revalidateTag("bidang");
     revalidatePath("/");
+  } else if (slug === "master-kabinet") {
+    // Visi & misi di landing dibaca dari master_kabinet.
+    revalidateTag("kabinet");
+    revalidatePath("/");
   }
 }
 
