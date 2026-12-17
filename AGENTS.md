@@ -29,7 +29,7 @@ npm run build    # next build; juga menjalankan type check TS strict
 ## Aturan aman
 
 - **Jangan commit** `.env*`, `env2`, kredensial, atau private key. Jangan baca/cetak nilai file tersebut.
-- **Jangan hardcode** secret atau password di kode/skrip. (Catatan: `scripts/create-master-admin.mjs` saat ini memuat kredensial di source — jangan salin; laporkan ke owner.)
+- **Jangan hardcode** secret atau password di kode/skrip; pakai env var.
 - Skrip berikut **mengubah database/Firebase sungguhan**. **Jangan jalankan tanpa izin eksplisit owner**:
   - `npm run db:migrate`
   - `npm run dummy:clear` (dan `dummy:seed`)
