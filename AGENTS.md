@@ -18,7 +18,7 @@ npm run build    # next build; juga menjalankan type check TS strict
 - App Router: halaman di `app/`, detail di `[id]/`, API di `app/api/**/route.ts`.
 - Komponen UI di `components/` (admin di `components/dashboard/`); logika server/data di `lib/`.
 - Modul server-only memakai `import "server-only"` (mis. `lib/auth.ts`, `lib/admins.ts`).
-- Query DB memakai tagged template `client`...`` dari `lib/db.ts` (parameter lewat `${}`; jangan string-concat SQL).
+- Query DB memakai tagged template ``client`...` `` dari `lib/db.ts` (parameter lewat `${}`; jangan string-concat SQL).
 - Auth di route API/halaman admin: pakai `requireSession()` / `requireMasterSession()` / `requireStaffSession()` dari `lib/auth.ts`. `middleware.ts` hanya pre-filter, bukan otorisasi.
 - `lib/session.js` deprecated — jangan dipakai untuk kode baru.
 - Tailwind: pakai token warna dari `tailwind.config.ts`; jangan hardcode hex baru tanpa alasan.
